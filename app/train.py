@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import joblib
-from sklearn.datasets import load_wine
+from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
@@ -11,24 +11,15 @@ from sklearn.preprocessing import StandardScaler
 MODEL_PATH = Path(__file__).resolve().parent.parent / "model.pkl"
 
 FEATURE_NAMES = [
-    "alcohol",
-    "malic_acid",
-    "ash",
-    "alcalinity_of_ash",
-    "magnesium",
-    "total_phenols",
-    "flavanoids",
-    "nonflavanoid_phenols",
-    "proanthocyanins",
-    "color_intensity",
-    "hue",
-    "od280_od315",
-    "proline",
+    "sepal_length",
+    "sepal_width",
+    "petal_length",
+    "petal_width",
 ]
 
 
 def main() -> None:
-    data = load_wine()
+    data = load_iris()
     X, y = data.data, data.target
     target_names = list(data.target_names)
 
@@ -48,7 +39,7 @@ def main() -> None:
     accuracy = accuracy_score(y_test, y_pred)
     f1 = f1_score(y_test, y_pred, average="macro")
 
-    print("Dataset      : Wine (sklearn.datasets.load_wine)")
+    print("Dataset      : Iris (sklearn.datasets.load_iris)")
     print(f"Train samples: {len(X_train)}")
     print(f"Test samples : {len(X_test)}")
     print(f"Features     : {X.shape[1]}")
